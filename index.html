@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Какая обезьяна ты сегодня?</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="images/free-icon-monkey-4600270.png" type="image/x-icon">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <h1>Какая обизяна ты сегодня?</h1>
+        </header>
+
+        <section class="choices" id="choiceSection">
+            <div class="cards">
+                <article class="card">
+                    <img src="images/геймер.jpg" alt="Геймер">
+                    <h3>Геймер</h3>
+                    <button data-character="lenivec">Выбрать</button>
+                </article>
+                <article class="card">
+                    <img src="images/деловая.png.jpeg" alt="Деловая">
+                    <h3>На бизике</h3>
+                    <button data-character="huligan">Выбрать</button>
+                </article>
+                <article class="card">
+                    <img src="images/смотрят джонни.jpeg" alt="Валяются и смотрят Джонни">
+                    <h3>Домашняя</h3>
+                    <button data-character="mudrec">Выбрать</button>
+                </article>
+                <article class="card">
+                    <img src="images/зал.jpg" alt="Спортивная">
+                    <h3>Качок</h3>
+                    <button data-character="veselchak">Выбрать</button>
+                </article>
+                <article class="card">
+                    <img src="images/парочка в отпуске_PNG.PNG" alt="Путешественница">
+                    <h3>Поездочка со своей бейбой</h3>
+                    <button data-character="road">Выбрать</button>
+                </article>
+            </div>
+        </section>
+
+        <div class="result hidden" id="resultBlock"></div>
+    </main>
+
+    <script>
+        const choiceSection = document.getElementById('choiceSection');
+        const resultBlock = document.getElementById('resultBlock');
+
+        const characters = {
+            lenivec: { name: 'тинейджер в колизеуме', text: 'Ты хочешь играть в кс до 3 утра и пить колу с чепсами' },
+            huligan: { name: 'стратегическая стратежка', text: 'В твоем календаре нет слота на обед' },
+            mudrec: { name: 'домашняя маупа', text: 'Ты хочешь домашний завтрак и воскресный выпуск Джонни на ютьюбчике' },
+            veselchak: { name: 'качковый кач', text: 'Твоя бицуха как орешки' },
+            road: { name: 'вышла из 7eleven', text: 'Ты хочешь гулять где-то на другом конце света в модных азиатских шмотках со своей малышкой' }
+        };
+
+        choiceSection.addEventListener('click', event => {
+            const button = event.target.closest('button[data-character]');
+            if (!button) return;
+            const selectedCharacter = button.dataset.character;
+            const character = characters[selectedCharacter];
+            resultBlock.innerHTML = `
+                <h2>Ты ${character.name}</h2>
+                <p>${character.text}</p>
+            `;
+            resultBlock.classList.remove('hidden');
+            resultBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+    </script>
+</body>
+</html>
